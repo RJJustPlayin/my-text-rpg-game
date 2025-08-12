@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Modern Magic RPG</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #eee;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 8px;
+      background-color: #1a1a1a;
+    }
+    input, button {
+      padding: 8px;
+      margin: 8px 0;
+      width: 100%;
+      font-size: 16px;
+    }
+    #game-screen {
+      margin-top: 20px;
+    }
+    #appearance-placeholder {
+      width: 150px;
+      height: 200px;
+      background: #444;
+      border: 2px solid #666;
+      margin: 10px auto;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Modern Magic RPG</h1>
+
+  <div id="creation-screen">
+    <label>First Name:</label>
+    <input type="text" id="firstName" placeholder="Your first name" />
+
+    <label>Last Name:</label>
+    <input type="text" id="lastName" placeholder="Your last name" />
+
+    <div id="appearance-placeholder">Appearance Preview</div>
+
+    <button id="startBtn">Start Game</button>
+  </div>
+
+  <div id="game-screen" style="display:none;">
+    <h2 id="welcome-message"></h2>
+    <p>The game will start here...</p>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const creationScreen = document.getElementById('creation-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const welcomeMessage = document.getElementById('welcome-message');
+
+    startBtn.addEventListener('click', () => {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+
+      if (!firstName || !lastName) {
+        alert('Please enter both your first and last name.');
+        return;
+      }
+
+      creationScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+
+      welcomeMessage.textContent = `Welcome, ${firstName} ${lastName}! Your adventure begins...`;
+    });
+  </script>
+
+</body>
+</html>
